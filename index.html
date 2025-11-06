@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Central - Your Health, Our Priority</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {margin:0; padding:0; box-sizing:border-box;}
+        body {font-family:"Poppins",sans-serif; line-height:1.6; color:#222; background:#f9f9f9;}
+        a {text-decoration:none; color:inherit;}
+        img {max-width:100%; display:block;}
+
+        /* Buttons */
+        .btn-primary {
+            display:inline-block;
+            background:#0077b6;
+            color:#fff;
+            padding:10px 22px;
+            border-radius:5px;
+            transition:0.3s;
+            font-weight:600;
+        }
+        .btn-primary:hover {background:#0096c7;}
+
+        /* HEADER */
+        .main-header {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:#0077b6;
+            color:#fff;
+            padding:15px 30px;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+        .logo {font-size:1.5rem; font-weight:700;}
+        .menu-button {display:none;}
+
+        /* SPECIALTIES */
+        .doctors-specialties {
+            background:#fff;
+            padding:80px 20px;
+            text-align:center;
+        }
+        .section-title {font-size:2rem; color:#023e8a; margin-bottom:40px;}
+        .specialty-list {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+            gap:25px;
+        }
+        .specialty-item {
+            background:#f1faff;
+            padding:25px;
+            border-radius:10px;
+            transition:0.3s;
+        }
+        .specialty-item:hover {transform:translateY(-5px); background:#e0f7ff;}
+        .specialty-item i {font-size:2rem; color:#00b4d8; margin-bottom:10px;}
+
+        /* DOCTOR CARDS */
+        .doctor-pics {margin-top:60px;}
+        .doctor-grid {
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+            justify-content:center;
+        }
+        .doctor-card {
+            background:#f9f9f9;
+            border-radius:10px;
+            width:250px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+            overflow:hidden;
+            transition:0.3s;
+        }
+        .doctor-card:hover {transform:translateY(-5px);}
+        .doctor-card img {width:100%; height:250px; object-fit:cover;}
+        .doctor-info {padding:15px; text-align:center;}
+
+        
+
+        /* STATS */
+        .stats-section {background:#0077b6; color:#fff; padding:60px 20px;}
+        .stats-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+            gap:20px;
+            text-align:center;
+        }
+        .stat-item {padding:20px;}
+        .stat-icon i {font-size:2rem; margin-bottom:10px;}
+        .number {display:block; font-size:1.8rem; font-weight:700;}
+        .label {font-size:0.9rem;}
+/* ========== SERVICES ========== */
+.services-section {
+  padding: 80px 20px;
+  background: #f1faff;
+  text-align: center;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+.service-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+.service-card i {
+  font-size: 2rem;
+  color: #00b4d8;
+  margin-bottom: 10px;
+}
+.service-card:hover {
+  background: #e0f7ff;
+  transform: translateY(-5px);
+}
+   /* General Footer Styles */
+footer {
+    background-color: #1a1a1a; /* dark background */
+    color: #f1f1f1; /* light text */
+    padding: 60px 20px 20px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Grid Container */
+footer .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Footer Columns */
+footer .footer-col h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+footer .footer-col p, 
+footer .footer-col li, 
+footer .footer-col a {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+footer .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+footer .footer-col ul li {
+    margin-bottom: 10px;
+}
+
+footer .footer-col ul li a {
+    text-decoration: none;
+    color: #cccccc;
+    transition: color 0.3s;
+}
+
+footer .footer-col ul li a:hover {
+    color: #00bfa5; /* accent color */
+}
+
+/* Footer Logo */
+footer .footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #00bfa5;
+}
+
+/* Contact Section Icons */
+footer .footer-contact i {
+    margin-right: 8px;
+    color: #00bfa5;
+}
+
+/* Social Links */
+footer .social-links a {
+    display: inline-block;
+    text-decoration: none;
+    color: #cccccc;
+    margin-right: 10px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+footer .social-links a i {
+    margin-right: 5px;
+}
+
+footer .social-links a:hover {
+    color: #00bfa5;
+}
+
+/* Copyright */
+footer .copyright {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 13px;
+    color: #777;
+    border-top: 1px solid #333;
+    padding-top: 15px;
+}
+
+        /* RESPONSIVE */
+        @media (max-width:768px){
+            .doctor-grid, .service-grid {grid-template-columns:1fr 1fr;}
+        }
+        @media (max-width:500px){
+            .doctor-grid, .service-grid {grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="logo"><i class="fas fa-plus-square"></i> MediCare <strong>Central</strong></div>
+        <a class='btn-primary' href='/appointment'>Book Appointment</a>
+    </header>
+
+    <!-- SPECIALTIES -->
+    <section class="doctors-specialties">
+        <h2 class="section-title">Our Special Doctor Specialties</h2>
+        <div class="specialty-list">
+            <div class="specialty-item">
+                <i class="fas fa-brain"></i>
+                <h3>Neurology</h3>
+                <p>Expert care for brain and nervous system disorders.</p>
+            </div>
+            <div class="specialty-item">
+                <i class="fas fa-bone"></i>
+                <h3>Orthopedics</h3>
+                <p>Joint, bone, and muscle repair and rehabilitation.</p>
+            </div>
+            <div class="specialty-item">
+                <i class="fas fa-heart"></i>
+                <h3>Cardiology</h3>
+                <p>Leading heart specialists and diagnostic services.</p>
+            </div>
+            <div class="specialty-item">
+                <i class="fas fa-baby"></i>
+                <h3>Pediatrics</h3>
+                <p>Compassionate care for children and adolescents.</p>
+            </div>
+        </div>
+
+        <!-- TOP RATED DOCTORS -->
+        <div class="doctor-pics">
+            <h3>Meet Our Top Rated Doctors</h3>
+            <div class="doctor-grid">
+                <div class="doctor-card">
+                    <img src="doctor1.jpg" alt="Dr. Alan Walker">
+                    <div class="doctor-info">
+                        <h4>Dr. Alan Walker</h4>
+                        <p>Chief Cardiologist</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="doctor2.jpg" alt="Dr. Tom Chen">
+                    <div class="doctor-info">
+                        <h4>Dr. Tom Chen</h4>
+                        <p>Pediatric Specialist</p>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <img src="doctor3.jpg" alt="Dr. Ben Carter">
+                    <div class="doctor-info">
+                        <h4>Dr. Ben Carter</h4>
+                        <p>Head Surgeon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="section-title">Our Comprehensive Services</h2>
+
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-ambulance"></i>
+                    <h3>Emergency Services</h3>
+                    <p>24/7 fully equipped emergency and trauma care unit.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-x-ray"></i>
+                    <h3>Advanced Diagnostics</h3>
+                    <p>MRI, CT scans, X-rays, and comprehensive lab testing.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-clinic-medical"></i>
+                    <h3>Inpatient & Outpatient</h3>
+                    <p>Comfortable hospital rooms and efficient outpatient treatment.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-procedures"></i>
+                    <h3>Rehabilitation</h3>
+                    <p>Physical therapy and specialized recovery programs.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Primary Care</h3>
+                    <p>Routine check-ups, preventative care, and general consultation.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-syringe"></i>
+                    <h3>Vaccination Center</h3>
+                    <p>Providing essential vaccinations for all age groups.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stats" class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-user-injured"></i></div>
+                    <div class="stat-info">
+                        <span class="number">1500+</span>
+                        <span class="label">Total Patients Served</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-stethoscope"></i></div>
+                    <div class="stat-info">
+                        <span class="number">75</span>
+                        <span class="label">Expert Doctors</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-bed"></i></div>
+                    <div class="stat-info">
+                        <span class="number">200</span>
+                        <span class="label">Total Rooms</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon"><i class="fas fa-award"></i></div>
+                    <div class="stat-info">
+                        <span class="number">10+</span>
+                        <span class="label">Years of Service</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">MediCare Central</div>
+                <p>Committed to providing the highest standards of healthcare excellence and compassion. Your trusted
+                    partner in health.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#services">Contact</a></li>
+                    <li><a href="#specialties">Meet the Doctors</a></li>
+                </ul>
+            </div>
+
+            
+            <div class="footer-col footer-contact">
+                <h4>Contact & Location</h4>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Health Ave, Wellness City, 90210</p>
+                <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@medicarecentral.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Social Links</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i>Facebook</a>
+                    <a href="#"><i class="fab fa-twitter"></i>Twitter</a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i>Linkedin</a>
+                    <a href="#"><i class="fab fa-instagram"></i>Instagram</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2025 MediCare Central Hospital. All Rights Reserved.
+        </div>
+    </footer>
+  
+</html>
+</body>
+</html>
